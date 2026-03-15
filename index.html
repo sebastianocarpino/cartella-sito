@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piazze Siciliane - Navigazione Testuale</title>
+    <link rel="stylesheet" href="style_piazze.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <div class="logo">Sicilia Tour</div>
+        <nav class="nav-menu">
+            <a class="nav-link" onclick="showPage('home')">HOME</a>
+            <a class="nav-link" onclick="showPage('piazze')">PIAZZE</a>
+            <a class="nav-link" onclick="showPage('info')">INFO</a>
+        </nav>
+    </header>
+
+    <main id="home" class="page active-page">
+        <span class="section-title">Piazze italiane</span>
+        <div class="hero-container" style="height: 550px; border-radius: 0; border-width: 0 0 5px 0; width: calc(100% + 120px); margin-left: -60px;">
+            <img src="https://101-zone.com/wp-content/uploads/2023/01/MG_0307-Catania-piazza-Duomo.jpg">
+            <div style="position: absolute; background: white; border: 5px solid black; padding: 25px 50px; font-weight: 900; font-size: 2.5rem;">PIAZZE SICILIANE</div>
+        </div>
+        
+        <span class="section-title">Piazze in primo piano</span>
+        <div class="grid-home">
+            <div class="card-piazza" onclick="showPage('dettaglio-1')">
+                <div class="card-visual"><img src="https://static-www.comune.siracusa.it/wp-content/uploads/2023/12/Piazza-Duomo_MG_9285.jpg.webp"></div>
+                <div class="card-text"><h3>Piazza Duomo</h3><p>Siracusa</p></div>
+            </div>
+            <div class="card-piazza" onclick="showPage('dettaglio-pretoria')">
+                <div class="card-visual"><img src="https://101-zone.com/wp-content/uploads/2020/06/piazza-pretoria-1620x1080.jpg"></div>
+                <div class="card-text"><h3>Piazza Pretoria</h3><p>Palermo</p></div>
+            </div>
+            <div class="card-piazza" onclick="showPage('dettaglio-universita')">
+                <div class="card-visual"><img src="https://101-zone.com/wp-content/uploads/2021/09/0A1A5197-HDR-Catania-piazza-Universita.jpg"></div>
+                <div class="card-text"><h3>Piazza Università</h3><p>Catania</p></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <span class="section-title">News</span>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <div class="info-row">
+                <div class="bullet"></div>
+                <div><strong>15 Marzo 2026:</strong> Inaugurazione del nuovo percorso pedonale nel centro storico di Siracusa.</div>
+            </div>
+            <div class="info-row">
+                <div class="bullet"></div>
+                <div><strong>10 Marzo 2026:</strong> Evento "Barocco sotto le stelle" a Piazza Pretoria, Palermo.</div>
+            </div>
+            <div class="info-row">
+                <div class="bullet"></div>
+                <div><strong>05 Marzo 2026:</strong> Restauro dei lampioni storici completato in Piazza Università a Catania.</div>
+            </div>
+        </div>
+    </main>
+
+    <main id="piazze" class="page">
+        <span class="section-title">Esplora le Piazze</span>
+        <div class="hero-container">
+            <img src="https://www.siciliafan.it/wp-content/uploads/sites/3/2023/05/Palermo-Piazza-Pretoria.jpg?resize=768,513">
+        </div>
+
+        <span class="section-title" style="font-size: 1.5rem;">Piazze in primo piano</span>
+        <div class="carousel-container">
+            <button class="nav-arrow arrow-left" onclick="scrollCarousel(-1)">&lt;</button>
+            <div class="carousel-wrapper" id="piazzeCarousel">
+                <div class="piazza-block">
+                    <div class="block-image"><img src="https://static-www.comune.siracusa.it/wp-content/uploads/2023/12/Piazza-Duomo_MG_9285.jpg.webp"></div>
+                    <div class="block-info">
+                        <h2>Piazza Duomo</h2>
+                        <p>Siracusa (SR) - Un'esplosione di barocco bianco che si affaccia sul mare di Ortigia.</p>
+                        <button class="btn-more" onclick="showPage('dettaglio-1')">SCOPRI DI PIÙ</button>
+                    </div>
+                </div>
+                <div class="piazza-block">
+                    <div class="block-image"><img src="https://101-zone.com/wp-content/uploads/2020/06/piazza-pretoria-1620x1080.jpg"></div>
+                    <div class="block-info">
+                        <h2>Piazza Pretoria</h2>
+                        <p>Palermo (PA) - Conosciuta come Piazza della Vergogna per le sue statue marmoree monumentali.</p>
+                        <button class="btn-more" onclick="showPage('dettaglio-pretoria')">SCOPRI DI PIÙ</button>
+                    </div>
+                </div>
+                <div class="piazza-block">
+                    <div class="block-image"><img src="https://101-zone.com/wp-content/uploads/2021/09/0A1A5197-HDR-Catania-piazza-Universita.jpg"></div>
+                    <div class="block-info">
+                        <h2>Piazza Università</h2>
+                        <p>Catania (CT) - Il cuore accademico e barocco della città, illuminato da lampioni storici.</p>
+                        <button class="btn-more" onclick="showPage('dettaglio-universita')">SCOPRI DI PIÙ</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-arrow arrow-right" onclick="scrollCarousel(1)">&gt;</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <span class="section-title" style="font-size: 1.5rem;">Altre piazze da non perdere</span>
+        <div class="grid-home">
+            <div class="card-piazza" onclick="showPage('dettaglio-armerina')">
+                <div class="card-visual"><img src="https://www.lorenzotaccioli.it/wp-content/uploads/2024/02/Itinerario-di-Piazza-Armerina.jpg"></div>
+                <div class="card-text"><h3>Piazza Garibaldi</h3><p>Piazza Armerina (EN)</p></div>
+            </div>
+            <div class="card-piazza" onclick="showPage('dettaglio-taormina')">
+                <div class="card-visual"><img src="https://101-zone.com/wp-content/uploads/2023/01/MG_8118-Taormina-piazza-IX-Aprile-con-vista-dellEtna-1.jpg"></div>
+                <div class="card-text"><h3>Piazza IX Aprile</h3><p>Taormina (ME)</p></div>
+            </div>
+            <div class="card-piazza" onclick="showPage('dettaglio-noto')">
+                <div class="card-visual"><img src="https://www.viaggiatricecuriosa.it/wp-content/uploads/2021/10/noto-piazza-del-municipio.jpg"></div>
+                <div class="card-text"><h3>Piazza Municipio</h3><p>Noto (SR)</p></div>
+            </div>
+        </div>
+    </main>
+
+    <main id="dettaglio-noto" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza Municipio - Noto</span>
+        <div class="hero-container"><img src="https://www.viaggiatricecuriosa.it/wp-content/uploads/2021/10/noto-piazza-del-municipio.jpg"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>Il Giardino di Pietra</h3>
+            <p>Considerata il cuore pulsante di Noto, ospita la maestosa Cattedrale di San Nicolò e il Palazzo Ducezio.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Siracusa (SR)</div>
+            <div class="info-row"><div class="bullet"></div> Patrimonio: UNESCO World Heritage.</div>
+        </div>
+    </main>
+
+    <main id="dettaglio-1" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza Duomo - Siracusa</span>
+        <div class="hero-container"><img src="https://static-www.comune.siracusa.it/wp-content/uploads/2023/12/Piazza-Duomo_MG_9285.jpg.webp"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>Descrizione</h3>
+            <p>Situata nel punto più alto dell'isola di Ortigia, Piazza Duomo è circondata da magnifici palazzi nobiliari.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Siracusa (SR)</div>
+            <div class="info-row"><div class="bullet"></div> Punti di interesse: Cattedrale, Palazzo Vermexio.</div>
+        </div>
+    </main>
+
+    <main id="dettaglio-pretoria" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza Pretoria - Palermo</span>
+        <div class="hero-container"><img src="https://101-zone.com/wp-content/uploads/2020/06/piazza-pretoria-1620x1080.jpg"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>La Fontana della Vergogna</h3>
+            <p>Celebre per la monumentale fontana centrale e le sue quaranta statue di marmo.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Palermo (PA)</div>
+        </div>
+    </main>
+
+    <main id="dettaglio-universita" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza Università - Catania</span>
+        <div class="hero-container"><img src="https://101-zone.com/wp-content/uploads/2021/09/0A1A5197-HDR-Catania-piazza-Universita.jpg"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>Il Cuore Accademico</h3>
+            <p>Sede dell'antico Siculorum Gymnasium e dei lampioni artistici in bronzo.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Catania (CT)</div>
+        </div>
+    </main>
+
+    <main id="dettaglio-armerina" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza Garibaldi - Piazza Armerina</span>
+        <div class="hero-container"><img src="https://www.lorenzotaccioli.it/wp-content/uploads/2024/02/Itinerario-di-Piazza-Armerina.jpg"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>Centro storico</h3>
+            <p>Piazza Garibaldi è l'anima della città, circondata da palazzi barocchi e rinascimentali.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Enna (EN)</div>
+        </div>
+    </main>
+
+    <main id="dettaglio-taormina" class="page">
+        <button class="btn-more" style="background: gray; margin-bottom: 20px;" onclick="showPage('piazze')">TORNA INDIETRO</button>
+        <span class="section-title">Piazza IX Aprile - Taormina</span>
+        <div class="hero-container"><img src="https://101-zone.com/wp-content/uploads/2023/01/MG_8118-Taormina-piazza-IX-Aprile-con-vista-dellEtna-1.jpg"></div>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h3>Il salotto di Taormina</h3>
+            <p>Famosa per la sua pavimentazione a scacchi e la vista panoramica sul golfo e sull'Etna.</p>
+            <div class="divider"></div>
+            <h3>Informazioni:</h3>
+            <div class="info-row"><div class="bullet"></div> Provincia: Messina (ME)</div>
+        </div>
+    </main>
+
+    <main id="info" class="page">
+        <span class="section-title">Informazioni sul Portale</span>
+        <div class="info-box-wireframe" style="background: white; border-color: var(--black-border);">
+            <h2>Sicilia Tour</h2>
+            <p>Portale dedicato alla scoperta delle eccellenze architettoniche della Sicilia.</p>
+            <div class="divider"></div>
+            <h3>Contatti</h3>
+            <div class="info-row"><div class="bullet"></div> Email: info@siciliatour.it</div>
+        </div>
+    </main>
+
+    <footer>
+        <div style="font-size: 0.8rem; line-height: 1.4; color: #333;">
+            <strong>Sicilia Tour © 2026</strong><br>
+            Email: info@siciliatour.it | Tel: +39 095 1234567<br>
+            Via Etnea, Catania (CT) - Italy
+        </div>
+        <div class="nav-menu">
+            <span class="nav-link" style="font-size: 0.9rem;" onclick="showPage('home')">Home</span>
+            <span class="nav-link" style="font-size: 0.9rem;" onclick="showPage('piazze')">Piazze</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(pageId).classList.add('active-page');
+        window.scrollTo(0,0);
+    }
+
+    function scrollCarousel(direction) {
+        const carousel = document.getElementById('piazzeCarousel');
+        const scrollAmount = carousel.offsetWidth;
+        carousel.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
